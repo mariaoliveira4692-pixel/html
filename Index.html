@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Depósito Quixadá - Material de Construção</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f0eb;
+  color: #222;
+  line-height: 1.5;
+}
+
+.aviso-topo {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 9px;
+  font-size: 13px;
+}
+
+.aviso-topo strong { color: #ffcc00; }
+
+header {
+  background: #ff7a00;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  background: #111;
+  color: #ffcc00;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+.logo h1 { font-size: 22px; color: #111; }
+
+.logo span {
+  display: block;
+  font-size: 11px;
+  color: white;
+}
+
+.contato-topo { font-size: 14px; }
+
+.contato-topo a {
+  color: #111;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav {
+  background: #111;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  padding: 13px 18px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  background: #ff7a00;
+  color: #111;
+}
+
+.banner {
+  background:
+  linear-gradient(rgba(0,0,0,.68),rgba(0,0,0,.68)),
+  url('https://static.portaldaindustria.com.br/portaldaindustria/noticias/media/imagem_plugin_4yNX7Q5.jpg')
+  center/cover;
+  padding: 90px 20px;
+  color: white;
+}
+
+.banner-conteudo {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.banner h2 {
+  font-size: 38px;
+  max-width: 650px;
+  line-height: 1.2;
+}
+
+.banner h2 span { color: #ffcc00; }
+
+.banner p {
+  margin: 18px 0 25px;
+  max-width: 550px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: .3s;
+  font-size: 14px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: .85;
+}
+
+.btn-zap { background: #25d366; color: white; }
+.btn-laranja { background: #ff7a00; color: #111; }
+.btn-escuro { background: #111; color: white; }
+.btn-zap, .btn-laranja { margin: 4px; }
+
+.secao {
+  max-width: 1100px;
+  margin: auto;
+  padding: 45px 20px;
+}
+
+.titulo-secao {
+  font-size: 25px;
+  border-left: 5px solid #ff7a00;
+  padding-left: 12px;
+}
+
+.subtitulo-secao {
+  color: #555;
+  margin: 10px 0 25px;
+}
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+}
+
+.card img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+}
+
+.card-conteudo {
+  padding: 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  color: #111;
+}
+
+.card ul {
+  list-style: none;
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 15px;
+  flex: 1;
+}
+
+.card li {
+  padding: 4px 0;
+  border-bottom: 1px dashed #eee;
+}
+
+.faixa-orcamento {
+  background: #1a1a1a;
+  color: white;
+  padding: 45px 20px;
+}
+
+.orcamento-box {
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: center;
+}
+
+.orcamento-box h2 { color: #ffcc00; }
+
+.form-lista {
+  background: white;
+  color: #222;
+  padding: 22px;
+  border-radius: 8px;
+}
+
+.form-lista label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.form-lista input,
+.form-lista textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 13px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: Arial;
+}
+
+.form-lista textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.info-local {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 20px;
+}
+
+.box-info {
+  background: white;
+  padding: 22px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.box-info h3 { margin-bottom: 10px; }
+
+footer {
+  background: #111;
+  color: #aaa;
+  text-align: center;
+  padding: 22px;
+  font-size: 13px;
+}
+
+.whatsapp-flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #25d366;
+  color: white;
+  padding: 15px 18px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 3px 12px #0004;
+  z-index: 10;
+}
+
+@media(max-width:680px) {
+  .orcamento-box { grid-template-columns: 1fr; }
+  .banner h2 { font-size: 29px; }
+  header { justify-content: center; }
+  .contato-topo { text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="aviso-topo">
+Entrega rápida na sede e distritos de <strong>Quixadá</strong> • Retirada imediata
+</div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">DQ</div>
+    <h1>Depósito Quixadá
+      <span>MATERIAL DE CONSTRUÇÃO</span>
+    </h1>
+  </div>
+
+  <div class="contato-topo">
+    <div>Atendimento Seg a Sáb</div>
+    <a href="https://wa.me/558896145786 target="_blank">
+      +55 88 9614-5786 WhatsApp
+    </a>
+  </div>
+</header>
+
+<nav>
+  <a href="#inicio">Início</a>
+  <a href="#materiais">Materiais</a>
+  <a href="#orcamento">Enviar Lista</a>
+  <a href="#endereco">Endereço</a>
+</nav>
+
+<section class="banner" id="inicio">
+  <div class="banner-conteudo">
+    <h2>Do alicerce ao acabamento para sua obra em <span>Quixadá!</span></h2>
+
+    <p>
+      Cimento, areia, tijolo, ferragem, hidráulica e elétrica
+      com preço justo e entrega direto na sua obra.
+    </p>
+
+    <a href="https://wa.me/558896145786" target="_blank"
+       class="btn btn-zap">Pedir no WhatsApp</a>
+
+    <a href="#orcamento" class="btn btn-laranja">
+      Mandar lista da obra
+    </a>
+
+    <p>✓ Entrega rápida • ✓ Parcelamento • ✓ Atendimento especial</p>
+  </div>
+</section>
+
+<section id="materiais" class="secao">
+
+<h2 class="titulo-secao">Nossos materiais</h2>
+<p class="subtitulo-secao">
+Confira algumas das nossas principais categorias.
+</p>
+
+<div class="grade-produtos">
+
+<div class="card">
+<img src="https://revistaconstrua.com.br/wp-content/uploads/2020/01/mao-de-obra.jpg" alt="Materiais de construção">
+<div class="card-conteudo">
+<h3>Material Básico</h3>
+<ul>
+<li>Cimento Portland</li>
+<li>Areia grossa, média e fina</li>
+<li>Brita 0 e Brita 1</li>
+<li>Tijolos e blocos</li>
+<li>Cal e argamassa</li>
+</ul>
+<a href="https://wa.me/558896145786?text=Olá!%20Quero%20consultar%20preços%20de%20material%20básico."
+target="_blank" class="btn btn-escuro">Consultar preço</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=700" alt="Ferramentas e estrutura">
+<div class="card-conteudo">
+<h3>Ferro e Estrutura</h3>
+<ul>
+<li>Vergalhão CA-50 e CA-60</li>
+<li>Coluna e sapata pronta</li>
+<li>Arame recozido</li>
+<li>Pregos e telas</li>
+<li>Arame farpado</li>
+</ul>
+<a href="https://wa.me/5588999999999?text=Olá!%20Quero%20consultar%20preços%20de%20ferro%20e%20estrutura."
+target="_blank" class="btn btn-escuro">Consultar preço</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=800" alt="Tubos e conexões">
+<div class="card-conteudo">
+<h3>Hidráulica</h3>
+<ul>
+<li>Tubos e conexões PVC</li>
+<li>Caixas d'água</li>
+<li>Registros e torneiras</li>
+<li>Bomba d'água</li>
+<li>Ralos e sifões</li>
+</ul>
+<a href="https://exatoeletrica.com.br/imagens/quadro.jpg"
+target="_blank" class="btn btn-escuro">Consultar preço</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=700" alt="Ferramentas elétricas">
+<div class="card-conteudo">
+<h3>Elétrica e Acabamento</h3>
+<ul>
+<li>Fios e cabos</li>
+<li>Disjuntores e quadros</li>
+<li>Tomadas e interruptores</li>
+<li>Pisos e porcelanatos</li>
+<li>Tintas e rejuntes</li>
+</ul>
+<a href="https://wa.me/5588999999999?text=Olá!%20Quero%20consultar%20preços%20de%20elétrica%20e%20acabamento."
+target="_blank" class="btn btn-escuro">Consultar preço</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="orcamento" class="faixa-orcamento">
+
+<div class="orcamento-box">
+
+<div>
+<h2>Mande a lista do seu pedreiro!</h2>
+
+<p style="margin-top:15px;color:#ddd">
+Escreva os materiais que você precisa.
+Clique no botão e envie sua lista diretamente
+para nosso atendimento pelo WhatsApp.
+</p>
+</div>
+
+<form class="form-lista" id="formulario">
+
+<label>Seu nome:</label>
+<input type="text" id="nome" placeholder="Digite seu nome" required>
+
+<label>Seu telefone:</label>
+<input type="tel" id="telefone" placeholder="Seu telefone">
+
+<label>Lista de materiais:</label>
+<textarea id="lista" placeholder="Ex: 20 sacos de cimento, 2 metros de areia..." required></textarea>
+
+<button type="submit" class="btn btn-zap">
+Enviar lista pelo WhatsApp
+</button>
+
+</form>
+</div>
+</section>
+
+<section id="endereco" class="secao">
+
+<h2 class="titulo-secao">Endereço e Atendimento</h2>
+<p class="subtitulo-secao">Venha conhecer nossa loja!</p>
+
+<div class="info-local">
+
+<div class="box-info">
+<h3>📍 Localização</h3>
+<p>Quixadá - Ceará</p>
+<p>Endereço: rua sólon Viana 639.</p>
+</div>
+
+<div class="box-info">
+<h3>🕒 Horário de funcionamento</h3>
+<p>Segunda a sexta: horário comercial</p>
+<p>Sábado: horário comercial</p>
+<p>Domingo: consultar atendimento</p>
+</div>
+
+<div class="box-info">
+<h3>📞 Fale conosco</h3>
+<p>WhatsApp: +55 88 9614-5786</p>
+<a href="https://wa.me/558896145786"
+target="_blank" class="btn btn-zap" style="margin-top:12px">
+Conversar agora
+</a>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>© 2026 Depósito Quixadá - Material de Construção</p>
+<p>Qualidade, economia e confiança para sua obra!</p>
+</footer>
+
+<a href="https://wa.me/+558896145786""
+target="_blank" class="whatsapp-flutuante">
+WhatsApp
+</a>
+
+<script>
+const WHATSAPP = "558896145786"";
+
+document.getElementById("formulario").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nome = document.getElementById("nome").value.trim();
+  const telefone = document.getElementById("telefone").value.trim();
+  const lista = document.getElementById("lista").value.trim();
+
+  if (!nome || !lista) {
+    alert("Preencha seu nome e a lista de materiais!");
+    return;
+  }
+
+  const mensagem =
+    "Olá! Vim pelo site do Depósito Quixadá.%0A%0A" +
+    "Nome: " + encodeURIComponent(nome) + "%0A" +
+    "Telefone: " + encodeURIComponent(telefone) + "%0A%0A" +
+    "Minha lista de materiais:%0A" +
+    encodeURIComponent(lista);
+
+  window.open(
+    "https://wa.me/" + WHATSAPP + "?text=" + mensagem,
+    "_blank"
+  );
+});
+</script>
+
+</body>
+</html>
